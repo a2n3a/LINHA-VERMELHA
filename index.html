@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LINHA VERMELHA — MISSÃO: O CÓDIGO NÃO SANGRA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap');
+        
+        :root {
+            --primary: #e63946;
+            --secondary: #1d3557;
+            --accent: #457b9d;
+        }
+        
+        body {
+            font-family: 'Share Tech Mono', monospace;
+            background-color: #0a0a0a;
+            color: #f1faee;
+            overflow-x: hidden;
+        }
+        
+        .title-font {
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .metro-tunnel {
+            position: relative;
+            height: 8px;
+            background: linear-gradient(90deg, #111, #222, #111);
+            margin: 2rem 0;
+            overflow: hidden;
+        }
+        
+        .metro-tunnel::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 20px,
+                var(--primary) 20px,
+                var(--primary) 22px
+            );
+        }
+        
+        .train {
+            position: relative;
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary);
+            border-radius: 8px;
+            margin: 0 auto;
+            animation: moveTrain 15s linear infinite;
+            box-shadow: 0 0 15px rgba(230, 57, 70, 0.7);
+        }
+        
+        @keyframes moveTrain {
+            0% { transform: translateX(-100px); }
+            100% { transform: translateX(calc(100vw + 100px)); }
+        }
+        
+        .code-block {
+            font-family: 'Share Tech Mono', monospace;
+            background-color: #1e1e1e;
+            padding: 1rem;
+            border-radius: 4px;
+            border-left: 4px solid var(--accent);
+            margin: 1rem 0;
+        }
+        
+        .question-card {
+            background-color: rgba(29, 53, 87, 0.7);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--accent);
+            box-shadow: 0 0 10px rgba(69, 123, 157, 0.3);
+        }
+        
+        input[type="number"] {
+            background-color: #1e1e1e;
+            border: 1px solid var(--accent);
+            color: #f1faee;
+            padding: 0.5rem;
+            border-radius: 4px;
+            width: 100%;
+            max-width: 200px;
+        }
+        
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+        
+        button:hover {
+            background-color: #f01e2c;
+            transform: translateY(-2px);
+            box-shadow: 0 0 15px rgba(230, 57, 70, 0.5);
+        }
+        
+        .terminal {
+            background-color: #000;
+            color: #00ff41;
+            font-family: 'Share Tech Mono', monospace;
+            padding: 1rem;
+            border-radius: 4px;
+            margin: 1rem 0;
+            height: 100px;
+            overflow-y: auto;
+            border: 1px solid var(--accent);
+        }
+        
+        .character {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .character-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-right: 1rem;
+            border: 2px solid var(--primary);
+        }
+        
+        .explosion {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(230, 57, 70, 0.8);
+            top: 0;
+            left: 0;
+            z-index: 100;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            font-size: 3rem;
+            animation: pulse 0.5s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            from { opacity: 0.8; }
+            to { opacity: 1; }
+        }
+        
+        .success {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(69, 123, 157, 0.9);
+            top: 0;
+            left: 0;
+            z-index: 100;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            font-size: 3rem;
+        }
+    </style>
+</head>
+<body class="p-4 lg:p-8">
+    <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-8">
+            <h1 class="title-font text-3xl md:text-4xl lg:text-5xl mb-2 text-red-500">LINHA VERMELHA</h1>
+            <h2 class="title-font text-xl md:text-2xl text-blue-400">MISSÃO: O CÓDIGO NÃO SANGRA</h2>
+        </div>
+        
+        <div class="metro-tunnel">
+            <div class="train"></div>
+        </div>
+        
+        <div class="character">
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ce58e4bb-c586-4b6b-9030-f57cf533eb2a.png" alt="Noah, engenheiro da resistência subterrânea - homem jovem com jaqueta tecnológica, óculos de realidade aumentada e expressão determinada" class="character-img">
+            <div>
+                <p class="text-sm text-gray-400">PERSONAGEM:</p>
+                <p class="font-bold">NOAH, ENGENHEIRO REBELDE</p>
+                <p>Missão: Parar o trem desgovernado corrigindo os vetores de frenagem!</p>
+            </div>
+        </div>
+        
+        <div class="mb-8">
+            <p class="mb-4">Uma linha de metrô automatizada está desgovernada. O sistema foi sabotado e os comandos estão embaralhados em vetores de emergência. Para parar o trem, você precisa somar as energias de frenagem em cada vetor.</p>
+            
+            <p class="text-red-400 font-bold">Urgência: Crítica</p>
+        </div>
+        
+        <div class="terminal" id="console">
+            > Sistema de frenagem comprometido<br>
+            > Inicializando protocolo de emergência<br>
+            > Carregando desafios de vetores...
+        </div>
+        
+        <div id="quiz-container">
+            <div class="question-card" id="question-1">
+                <h3 class="text-xl font-bold mb-3">DESAFIO #1: Declaração de Vetor</h3>
+                <p class="mb-4">Você precisa declarar um vetor de inteiros chamado <code class="text-blue-400">energiasFrenagem</code> com 5 posições. Como seria essa declaração em Java?</p>
+                
+                <div class="code-block">
+                    <span id="code-1">// Sua resposta aqui</span>
+                </div>
+                
+                <input type="text" id="answer-1" placeholder="Ex: int[] energiasFrenagem = new int[5];">
+                <button onclick="checkAnswer(1)">Verificar</button>
+                <p id="feedback-1" class="mt-2 hidden"></p>
+            </div>
+            
+            <div class="question-card" id="question-2">
+                <h3 class="text-xl font-bold mb-3">DESAFIO #2: Inicialização de Vetor</h3>
+                <p class="mb-4">O sistema recuperou os seguintes valores de frenagem: 120, 85, 200, 65, 180. Como você inicializaria o vetor com esses valores?</p>
+                
+                <div class="code-block">
+                    <span id="code-2">// Sua resposta aqui</span>
+                </div>
+                
+                <input type="text" id="answer-2" placeholder="Ex: int[] energiasFrenagem = {120, 85, 200, 65, 180};">
+                <button onclick="checkAnswer(2)">Verificar</button>
+                <p id="feedback-2" class="mt-2 hidden"></p>
+            </div>
+            
+            <div class="question-card" id="question-3">
+                <h3 class="text-xl font-bold mb-3">DESAFIO #3: Soma dos Elementos</h3>
+                <p class="mb-4">Para acionar os freios, precisamos da soma total da energia de frenagem. Complete o método que calcula essa soma:</p>
+                
+                <div class="code-block">
+                    public int somarEnergias(int[] energias) {<br>
+                      int soma = 0;<br>
+                      <span id="code-3">// Complete aqui</span><br>
+                      return soma;<br>
+                    }
+                </div>
+                
+                <input type="text" id="answer-3" placeholder="Ex: for(int i = 0; i < energias.length; i++) soma += energias[i];">
+                <button onclick="checkAnswer(3)">Verificar</button>
+                <p id="feedback-3" class="mt-2 hidden"></p>
+            </div>
+            
+            <div class="question-card" id="question-4">
+                <h3 class="text-xl font-bold mb-3">DESAFIO #4: Maior Valor</h3>
+                <p class="mb-4">O sistema precisa saber qual é o valor máximo de frenagem disponível. Complete o método que encontra o maior valor no vetor:</p>
+                
+                <div class="code-block">
+                    public int maiorEnergia(int[] energias) {<br>
+                      int maior = energias[0];<br>
+                      <span id="code-4">// Complete aqui</span><br>
+                      return maior;<br>
+                    }
+                </div>
+                
+                <input type="text" id="answer-4" placeholder="Ex: for(int i = 1; i < energias.length; i++) if(energias[i] > maior) maior = energias[i];">
+                <button onclick="checkAnswer(4)">Verificar</button>
+                <p id="feedback-4" class="mt-2 hidden"></p>
+            </div>
+            
+            <div class="question-card" id="question-5">
+                <h3 class="text-xl font-bold mb-3">DESAFIO FINAL: Frenagem de Emergência</h3>
+                <p class="mb-4">Se a soma total de energia for maior que 500, podemos parar o trem. Calcule com os valores {150, 80, 210, 70, 190}:</p>
+                
+                <div class="code-block">
+                    int[] energias = {150, 80, 210, 70, 190};<br>
+                    int total = 0;<br>
+                    <span id="code-5">// Complete aqui</span><br>
+                    if(total > 500) {<br>
+                      System.out.println("Freios acionados!");<br>
+                    } else {<br>
+                      System.out.println("Energia insuficiente!");<br>
+                    }
+                </div>
+                
+                <input type="text" id="answer-5" placeholder="Ex: for(int energia : energias) total += energia;">
+                <button onclick="checkFinalAnswer()">EXECUTAR FRENAGEM</button>
+                <p id="feedback-5" class="mt-2 hidden"></p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="explosion" id="explosion">
+        <h2 class="title-font">COLISÃO IMINENTE!</h2>
+        <p>Sistema de frenagem falhou</p>
+    </div>
+    
+    <div class="success" id="success">
+        <h2 class="title-font">MISSÃO CUMPRIDA!</h2>
+        <p>Trem parado com sucesso</p>
+        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c498333c-696b-4b5d-b62a-b28e209fed9c.png" alt="Metrô parado na estação com freios acionados, luzes verdes piscando indicando sucesso, plataforma segura" class="mt-4">
+    </div>
+    
+    <script>
+        const correctAnswers = {
+            1: ["int[] energiasFrenagem = new int[5];", "int energiasFrenagem[] = new int[5];"],
+            2: ["int[] energiasFrenagem = {120, 85, 200, 65, 180};", "int energiasFrenagem[] = {120, 85, 200, 65, 180};"],
+            3: ["for(int i = 0; i < energias.length; i++) soma += energias[i];", "for(int energia : energias) soma += energia;"],
+            4: ["for(int i = 1; i < energias.length; i++) if(energias[i] > maior) maior = energias[i];", "for(int energia : energias) if(energia > maior) maior = energia;"],
+            5: ["for(int energia : energias) total += energia;", "for(int i = 0; i < energias.length; i++) total += energias[i];"]
+        };
+        
+        let score = 0;
+        const consoleEl = document.getElementById('console');
+        
+        function logToConsole(message) {
+            consoleEl.innerHTML += `> ${message}<br>`;
+            consoleEl.scrollTop = consoleEl.scrollHeight;
+        }
+        
+        function checkAnswer(questionNum) {
+            const answer = document.getElementById(`answer-${questionNum}`).value.trim();
+            const feedback = document.getElementById(`feedback-${questionNum}`);
+            const codeSpan = document.getElementById(`code-${questionNum}`);
+            
+            if (correctAnswers[questionNum].includes(answer)) {
+                feedback.textContent = "✅ Correto! Comando aceito pelo sistema.";
+                feedback.className = "mt-2 text-green-400";
+                codeSpan.textContent = answer;
+                codeSpan.className = "text-green-400";
+                score++;
+                
+                // Adiciona animação de sucesso
+                document.getElementById(`question-${questionNum}`).style.animation = "none";
+                setTimeout(() => {
+                    document.getElementById(`question-${questionNum}`).style.animation = "pulse 0.5s";
+                }, 10);
+                
+                logToConsole(`Desafio #${questionNum} resolvido com sucesso!`);
+            } else {
+                feedback.textContent = "❌ Errado! Tente novamente. O sistema não aceitou a entrada.";
+                feedback.className = "mt-2 text-red-400";
+                
+                // Adiciona animação de erro
+                document.getElementById(`question-${questionNum}`).style.animation = "none";
+                setTimeout(() => {
+                    document.getElementById(`question-${questionNum}`).style.animation = "shake 0.5s";
+                }, 10);
+                
+                logToConsole(`Falha no desafio #${questionNum}. Tentativa rejeitada.`);
+            }
+            
+            feedback.classList.remove('hidden');
+        }
+        
+        function checkFinalAnswer() {
+            const answer = document.getElementById('answer-5').value.trim();
+            const feedback = document.getElementById('feedback-5');
+            const codeSpan = document.getElementById('code-5');
+            
+            if (correctAnswers[5].includes(answer)) {
+                codeSpan.textContent = answer;
+                codeSpan.className = "text-green-400";
+                
+                feedback.textContent = "✅ Freios acionados com sucesso! Trem parando...";
+                feedback.className = "mt-2 text-green-400";
+                feedback.classList.remove('hidden');
+                
+                logToConsole("Soma total: 700");
+                logToConsole("Energia suficiente detectada");
+                logToConsole("Acionando freios de emergência...");
+                logToConsole("Sistema de frenagem estabilizado");
+                
+                // Mostra animação de sucesso
+                setTimeout(() => {
+                    document.getElementById('success').style.display = 'flex';
+                    document.querySelector('.train').style.animationPlayState = 'paused';
+                }, 2000);
+            } else {
+                feedback.textContent = "❌ Frenagem fracassada! Energia insuficiente para parar o trem.";
+                feedback.className = "mt-2 text-red-400";
+                feedback.classList.remove('hidden');
+                
+                logToConsole("Soma total insuficiente");
+                logToConsole("ENERGIA CRÍTICA");
+                logToConsole("FALHA NO SISTEMA");
+                
+                // Mostra animação de explosão
+                setTimeout(() => {
+                    document.getElementById('explosion').style.display = 'flex';
+                }, 2000);
+            }
+        }
+        
+        // Efeitos adicionais
+        document.addEventListener('DOMContentLoaded', () => {
+            logToConsole("Bem-vindo, Noah. O sistema precisa de você.");
+            logToConsole("Carregando interface...");
+            
+            // Adiciona efeito de trem intermitente
+            const train = document.querySelector('.train');
+            setInterval(() => {
+                train.style.boxShadow = `0 0 ${Math.random() * 20 + 10}px rgba(230, 57, 70, ${Math.random() * 0.5 + 0.5})`;
+            }, 300);
+            
+            // Adiciona efeito de trem acelerando quando há erros
+            document.querySelectorAll('button').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if (this.textContent.includes('Verificar') && !this.textContent.includes('EXECUTAR')) {
+                        const questionNum = this.getAttribute('onclick').match(/\d+/)[0];
+                        const answer = document.getElementById(`answer-${questionNum}`).value.trim();
+                        
+                        if (!correctAnswers[questionNum].includes(answer)) {
+                            document.querySelector('.train').style.animationDuration = '10s';
+                            setTimeout(() => {
+                                document.querySelector('.train').style.animationDuration = '15s';
+                            }, 1000);
+                        }
+                    }
+                });
+            });
+        });
+        
+        // Animação de shake para erros
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0% { transform: translateX(0); }
+                25% { transform: translateX(-5px); }
+                50% { transform: translateX(5px); }
+                75% { transform: translateX(-5px); }
+                100% { transform: translateX(0); }
+            }
+            
+            @keyframes pulse {
+                0% { box-shadow: 0 0 10px rgba(69, 123, 157, 0.5); }
+                100% { box-shadow: 0 0 20px rgba(69, 123, 157, 0.8); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
+
